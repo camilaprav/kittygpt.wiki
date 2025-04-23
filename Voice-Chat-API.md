@@ -103,7 +103,7 @@ voicechat({
   model,        // 🧠 Model name (default: "gpt-4o-realtime-preview")
   voice,        // 🎤 Voice name (default: "alloy")
   fns,          // 🧰 Function map: name -> { parameters, handler }
-  transcript,   // 📝 Callback for streaming transcript (delta => ...)
+  transcript,   // 📝 Callback for streaming transcript (chunk => ...)
   debug         // 🐞 Internal logs
 })
 ```
