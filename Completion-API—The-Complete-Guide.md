@@ -6,6 +6,7 @@ Welcome to the detailed guide for KittyGPT's `completion()` API! This page cover
 
 ```html
 <body>
+  <h1>Check your console</h1>
   <script type="module">
     import completion from 'https://esm.sh/@camilaprav/kittygpt/completion.js';
 
