@@ -121,7 +121,7 @@ Yields:
 
 ---
 
-## 💧 `bodystream(body, callback)`
+## 💧 `bodystream(body, cb)`
 
 Handles streaming response bodies from the API.
 
@@ -130,7 +130,7 @@ Used internally when `opt.stream` is provided but also exported in case it's use
 - Uses `ReadableStream.getReader()`
 - Decodes chunks with `TextDecoder`
 - Parses Server-Sent Events line-by-line
-- Calls `callback(content)` as each token arrives
+- Calls `cb(content)` as each token arrives
 - Returns the full assembled message string
 - Automatically ignores partial JSON strings ChatGPT sometimes spits out for some reason.
 
