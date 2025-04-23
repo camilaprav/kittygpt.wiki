@@ -15,7 +15,7 @@ Welcome to the guide for KittyGPT's `voicechat()` API! This API connects to Open
 
     document.querySelector('#start').onclick = async () => {
       let session = await voicechat();
-      session.sysupdate({ main: "You're a helpful assistant." });
+      session.sysupdate({ main: `You're ChatGPT, a helpful voice assistant.` });
     };
   </script>
 </body>
