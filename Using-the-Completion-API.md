@@ -1,4 +1,4 @@
-Welcome to the detailed guide for `kittygpt`'s `completion()` API! This page covers everything you need to know to send ChatGPT completion logs, handle streaming responses, and tap into powerful features like function calling and custom logging.
+Welcome to the detailed guide for KittyGPT's `completion()` API! This page covers everything you need to know to send ChatGPT completion logs, handle streaming responses, and tap into powerful features like function calling and custom logging.
 
 ---
 
