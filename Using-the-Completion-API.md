@@ -93,7 +93,7 @@ Yields:
 
 Used internally by `completion()` when `stream` is enabled.
 
-### How It Works
+### 🔧 How It Works
 
 - Reads the `ReadableStream` from the API
 - Parses Server-Sent Events line-by-line
@@ -101,7 +101,7 @@ Used internally by `completion()` when `stream` is enabled.
 - Calls `callback(token)` as each chunk arrives
 - Returns the final assembled string
 
-### Example Usage
+### 🧪 Bodystream Example
 
 ```js
 await completion(logs, {
