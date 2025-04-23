@@ -48,7 +48,7 @@ This also requires a proxy server to be running with the `/voicechat` endpoint.
 
 You can also use `npx @camilaprav/kitty-serve` on a separate terminal tab for this purpose.
 
-## 🔹 Voice + Function Calling in Browser
+## 🔹 Function Calling
 
 ```html
 <body>
