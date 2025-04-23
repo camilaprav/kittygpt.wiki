@@ -151,7 +151,7 @@ app.get('/voicechat', midvoicechat);
 app.listen(3000);
 ```
 
-Be sure to define this in `.env`:
+Be sure to define this in `.env` and load it with `dotenv`:
 
 ```
 OPENAI_API_VOICECHAT_ENDPOINT=https://api.openai.com/v1/realtime/sessions
