@@ -1,7 +1,7 @@
 Welcome to the guide for KittyGPT's `voicechat()` API! This API connects to OpenAI's **real-time voice endpoint** and allows you to build spoken interfaces with ChatGPT, in both **browsers** and **NodeJS**. Supports function calling and ChatGPT's output transcripts.
 
 > ⚠️ Requires a server to retrieve the real-time token, an unfortunate OpenAI API limitation.
-> See [[Deploying a Local Server](https://github.com/camilaprav/kittygpt/wiki/Local-Proxy-&-Hosting-Guide)](https://github.com/camilaprav/kittygpt/wiki/Local-Proxy-&-Hosting-Guide) to get started quickly.
+> See [Deploying a Local Server](https://github.com/camilaprav/kittygpt/wiki/Local-Proxy-&-Hosting-Guide) to get started quickly.
 
 ---
 
