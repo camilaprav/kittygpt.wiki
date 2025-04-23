@@ -5,7 +5,7 @@ Welcome to the guide for KittyGPT's `voicechat()` API! This API connects to Open
 
 ---
 
-## 🔹 Basic Example (browser)
+## 🔹 Basic Usage (browser)
 
 ```html
 <body>
@@ -28,7 +28,7 @@ This endpoint can be easily provisioned by running `npx @camilaprav/kittygpt-ser
 
 ---
 
-## 🔹 Basic Example (NodeJS)
+## 🔹 Basic Usage (NodeJS)
 
 ```bash
 npm install @camilaprav/kittygpt
