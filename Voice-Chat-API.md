@@ -135,7 +135,7 @@ voicechat.defaultVoice = 'alloy';
 `voicechat()` needs a backend server to:
 
 - Request a token from OpenAI's `/v1/realtime/sessions` endpoint
-- Return it to the client securely (do **not** expose your API key in the browser!)
+- Return it to the client so it can establish the WebRTC connection to OpenAI
 
 You can:
 
