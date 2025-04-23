@@ -97,7 +97,7 @@ Because GPT **only accepts strict message formats**. Raw logs often include extr
 
    Converts `["Line 1", false, "Line 2", null]` into `"Line 1\nLine 2"`
 
-### Example:
+### 🪄 Purrify Example
 
 ```js
 purrify([
