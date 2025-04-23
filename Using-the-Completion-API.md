@@ -7,7 +7,11 @@ Welcome to the detailed guide for `kittygpt`'s `completion()` API! This page cov
 ```js
 import completion from 'https://esm.sh/@camilaprav/kittygpt/completion.js';
 
-const result = await completion([{ role: 'user', content: 'Tell me a cat joke.' }]);
+const result = await completion([{ role: 'user', content: 'Tell me a cat joke.' }], {
+  endpoint: 'https://api.openai.com/v1/chat/completions',
+  key: 'sk-🤫🤫🤫',
+});
+
 console.log(result.content);
 ```
 
