@@ -63,7 +63,7 @@ Cleans and prepares a chat history for the completions API.
 
 Called automatically but also exported in case it's useful elsewhere.
 
-### Why?
+### 🧐 Why?
 
 Because GPT **only accepts strict message formats**. Raw logs often include extra roles, metadata, or structure that will choke the API call. `purrify()` solves that.
 
