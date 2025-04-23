@@ -4,46 +4,59 @@ Welcome to the detailed guide for KittyGPT's `completion()` API! This page cover
 
 ## 🔹 Basic Usage
 
-```js
-import completion from 'https://esm.sh/@camilaprav/kittygpt/completion.js';
+```html
+<body>
+  <script type="module">
+    import completion from 'https://esm.sh/@camilaprav/kittygpt/completion.js';
 
-const result = await completion([{ role: 'user', content: 'Tell me a cat joke.' }], {
-  endpoint: 'https://api.openai.com/v1/chat/completions',
-  key: 'sk-🤫🤫🤫',
-});
+    let result = await completion([{ role: 'user', content: 'Tell me a cat joke.' }], {
+      endpoint: 'https://api.openai.com/v1/chat/completions',
+      key: 'sk-🤫🤫🤫',
+    });
 
-console.log(result.content);
+    console.log(result.content);
+  </script>
+</body>
 ```
 
 ---
 
 ## 🔹 Streaming Usage
 
-```js
-import completion from 'https://esm.sh/@camilaprav/kittygpt/completion.js';
+```html
+<body>
+  <script type="module">
+    import completion from 'https://esm.sh/@camilaprav/kittygpt/completion.js';
 
-let p = document.createElement('p');
-document.body.append(p);
+    let p = document.createElement('p');
+    document.body.append(p);
 
-let result = await completion([{ role: 'user', content: 'Tell me a cat joke.' }], {
-  endpoint: 'https://api.openai.com/v1/chat/completions',
-  key: 'sk-🤫🤫🤫',
-  stream: x => p.textContent += x,
-});
+    let result = await completion([{ role: 'user', content: 'Tell me a cat joke.' }], {
+      endpoint: 'https://api.openai.com/v1/chat/completions',
+      key: 'sk-🤫🤫🤫',
+      stream: x => p.textContent += x,
+    });
+  </script>
+</body>
+
 ```
 
 ---
 
 ## 🔹 Function Calling
 
-```js
-import completion from 'https://esm.sh/@camilaprav/kittygpt/completion.js';
+```html
+<body>
+  <script type="module">
+    import completion from 'https://esm.sh/@camilaprav/kittygpt/completion.js';
 
-let result = await completion([{ role: 'user', content: 'Make the cat purr.' }], {
-  endpoint: 'https://api.openai.com/v1/chat/completions',
-  key: 'sk-🤫🤫🤫',
-  fns: { purr: { handler: () => alert('Purrrr-meow! 🐾') } },
-});
+    let result = await completion([{ role: 'user', content: 'Make the cat purr.' }], {
+      endpoint: 'https://api.openai.com/v1/chat/completions',
+      key: 'sk-🤫🤫🤫',
+      fns: { purr: { handler: () => alert('Purrrr-meow! 🐾') } },
+    });
+  </script>
+</body>
 ```
 
 ---
