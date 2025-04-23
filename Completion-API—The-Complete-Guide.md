@@ -14,6 +14,7 @@ Welcome to the detailed guide for KittyGPT's `completion()` API! This page cover
       key: 'sk-🤫🤫🤫',
     });
 
+    console.log(`Cat joke:`);
     console.log(result.content);
   </script>
 </body>
@@ -25,6 +26,7 @@ Welcome to the detailed guide for KittyGPT's `completion()` API! This page cover
 
 ```html
 <body>
+  <h1>Cat Joke</h1>
   <script type="module">
     import completion from 'https://esm.sh/@camilaprav/kittygpt/completion.js';
 
@@ -47,6 +49,7 @@ Welcome to the detailed guide for KittyGPT's `completion()` API! This page cover
 
 ```html
 <body>
+  <h1>Wait for alert...</h1>
   <script type="module">
     import completion from 'https://esm.sh/@camilaprav/kittygpt/completion.js';
 
