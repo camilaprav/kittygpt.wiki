@@ -48,7 +48,7 @@ Welcome to the detailed guide for KittyGPT's `completion()` API! This page cover
   <script type="module">
     import completion from 'https://esm.sh/@camilaprav/kittygpt/completion.js';
 
-    let result = await completion([{ role: 'user', content: 'Make the cat purr.' }], {
+    await completion([{ role: 'user', content: 'Make the cat purr.' }], {
       endpoint: 'https://api.openai.com/v1/chat/completions',
       key: 'sk-🤫🤫🤫',
       fns: { purr: { handler: () => alert('Purrrr-meow! 🐾') } },
@@ -56,6 +56,8 @@ Welcome to the detailed guide for KittyGPT's `completion()` API! This page cover
   </script>
 </body>
 ```
+
+When a function call is invoked, the return value of `completion()` is the same as the return value of the invoked function instead of an OpenAI API response object.
 
 ---
 
