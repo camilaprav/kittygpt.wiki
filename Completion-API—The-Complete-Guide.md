@@ -163,28 +163,18 @@ Yields:
 
 🧠 *Cleaned. Mapped. Merged. GPT-safe.*
 
----
-
 ## 💧 `bodystream(body, cb)`
 
 Handles streaming response bodies from the API.
 
-Used internally when `opt.stream` is provided but also exported in case it's useful elsewhere.
+Used internally when `opt.stream` is true but also exported in case it's useful elsewhere.
 
 - Uses `ReadableStream.getReader()`
 - Decodes chunks with `TextDecoder`
 - Parses Server-Sent Events line-by-line
 - Calls `cb(content)` as each token arrives
 - Returns the full assembled message string
-- Automatically ignores partial JSON strings ChatGPT sometimes spits out for some reason.
-
----
-
-## 📝 Notes
-
-- `completion()` is fully async and retry-safe.
-- Returns either a full message or a `function_call` result depending on context.
-- Streaming (`opt.stream`) and function calling (`opt.call`) are **mutually exclusive**.
+- Automatically ignores partial JSON strings ChatGPT sometimes spits out for some reason
 
 ---
 
