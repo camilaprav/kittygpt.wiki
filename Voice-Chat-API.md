@@ -39,7 +39,7 @@ import voicechat from '@camilaprav/kittygpt/voicechat.js';
 
 let session = await voicechat({
   endpoint: 'http://localhost:3000/voicechat',
-  debug: true,
+  debug: true, // just so you can tell when you can start talking
 });
 
 session.sysupdate({ main: `You're ChatGPT, a helpful voice assistant.` });
