@@ -53,7 +53,7 @@ You can also use `npx @camilaprav/kitty-serve` on a separate terminal tab for th
 
 ```html
 <body>
-  <button id="start">Start Voice Chat</button>
+  <button id="start" style="color: inherit">Start Voice Chat</button>
   <script type="module">
     import voicechat from 'https://esm.sh/@camilaprav/kittygpt/voicechat.js';
 
@@ -90,6 +90,8 @@ You can also use `npx @camilaprav/kitty-serve` on a separate terminal tab for th
   </script>
 </body>
 ```
+
+Try asking it to change background or text colors to whatever you like!
 
 ---
 
