@@ -13,7 +13,8 @@ Welcome to the guide for KittyGPT's `voicechat()` API! This API connects to Open
   <script type="module">
     import voicechat from 'https://esm.sh/@camilaprav/kittygpt/voicechat.js';
 
-    document.querySelector('#start').onclick = async () => {
+    document.querySelector('#start').onclick = async ev => {
+      ev.target.disabled = true;
       let session = await voicechat();
       session.sysupdate({ main: `You're ChatGPT, a helpful voice assistant.` });
     };
