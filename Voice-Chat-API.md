@@ -128,8 +128,6 @@ voicechat.defaultModel = 'gpt-4o-realtime-preview';
 voicechat.defaultVoice = 'alloy';
 ```
 
----
-
 ## 🧠 Tips
 
 - Works with or without function calling.
