@@ -17,6 +17,37 @@ console.log(result.content);
 
 ---
 
+## 🔹 Streaming Usage
+
+```js
+import completion from 'https://esm.sh/@camilaprav/kittygpt/completion.js';
+
+let p = document.createElement('p');
+document.body.append(p);
+
+let result = await completion([{ role: 'user', content: 'Tell me a cat joke.' }], {
+  endpoint: 'https://api.openai.com/v1/chat/completions',
+  key: 'sk-🤫🤫🤫',
+  stream: x => p.textContent += x,
+});
+```
+
+---
+
+## 🔹 Function Calling
+
+```js
+import completion from 'https://esm.sh/@camilaprav/kittygpt/completion.js';
+
+let result = await completion([{ role: 'user', content: 'Make the cat purr.' }], {
+  endpoint: 'https://api.openai.com/v1/chat/completions',
+  key: 'sk-🤫🤫🤫',
+  fns: { purr: { handler: () => alert('Purrrr-meow! 🐾') } },
+});
+```
+
+---
+
 ## 🧩 Options Reference
 
 ```js
