@@ -30,7 +30,7 @@ Welcome to the detailed guide for KittyGPT's `completion()` API! This page cover
     let p = document.createElement('p');
     document.body.append(p);
 
-    let result = await completion([{ role: 'user', content: 'Tell me a cat joke.' }], {
+    await completion([{ role: 'user', content: 'Tell me a cat joke.' }], {
       endpoint: 'https://api.openai.com/v1/chat/completions',
       key: 'sk-🤫🤫🤫',
       stream: x => p.textContent += x,
