@@ -130,36 +130,6 @@ voicechat.defaultVoice = 'alloy';
 
 ---
 
-## 🛠️ Server Requirements
-
-`voicechat()` needs a backend server to:
-
-- Request a token from OpenAI's `/v1/realtime/sessions` endpoint
-- Return it to the client so it can establish the WebRTC connection to OpenAI
-
-You can:
-
-- Use `npx @camilaprav/kittygpt-serve` (zero-config)
-- Or create your own Express server:
-
-```js
-import express from 'express';
-import midvoicechat from '@camilaprav/kittygpt/middleware/voicechat.js';
-
-const app = express();
-app.get('/voicechat', midvoicechat);
-app.listen(3000);
-```
-
-Be sure to define this in `.env` and load it with `dotenv`:
-
-```
-OPENAI_API_VOICECHAT_ENDPOINT=https://api.openai.com/v1/realtime/sessions
-OPENAI_API_KEY=sk-🤫🤫🤫
-```
-
----
-
 ## 🧠 Tips
 
 - Works with or without function calling.
