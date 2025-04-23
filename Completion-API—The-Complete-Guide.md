@@ -39,7 +39,7 @@ completion(logs, {
 
 ## 🔧 Defaults
 
-You can override default endpoint/model globally:
+You can override the following default options globally:
 
 ```js
 completion.defaultEndpoint = '/completion';
@@ -47,7 +47,7 @@ completion.defaultModel = 'gpt-4o';
 completion.defaultKey = 'sk-🤫🤫🤫';
 ```
 
-You can also override the default logger:
+You can also override the default logger (but the default one is very good especially in browser environments):
 
 ```js
 completion.defaultLogger = logs => {
