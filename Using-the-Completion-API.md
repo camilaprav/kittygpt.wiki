@@ -57,7 +57,7 @@ completion.defaultLogger = logs => {
 
 This utility cleans and prepares your message log to make it compatible with GPT.
 
-### 🔍 What It Does:
+### 🔍 What It Does
 
 - Removes non-standard roles unless mapped
 - Remaps roles (e.g., `annotation` -> `user`)
@@ -65,7 +65,7 @@ This utility cleans and prepares your message log to make it compatible with GPT
 - Drops falsy messages
 - Normalizes content arrays into clean text
 
-### 🧪 Example:
+### 🧪 Purrify Example
 
 ```js
 purrify([
@@ -93,7 +93,7 @@ Yields:
 
 Used internally by `completion()` when `stream` is enabled.
 
-### How It Works:
+### How It Works
 
 - Reads the `ReadableStream` from the API
 - Parses Server-Sent Events line-by-line
@@ -101,7 +101,7 @@ Used internally by `completion()` when `stream` is enabled.
 - Calls `callback(token)` as each chunk arrives
 - Returns the final assembled string
 
-### Example Usage:
+### Example Usage
 
 ```js
 await completion(logs, {
@@ -122,14 +122,6 @@ let final = await bodystream(res.body, x => console.log('Chunk:', x));
 - `completion()` is fully async and retry-safe.
 - Returns either a full message or a `function_call` result depending on context.
 - Streaming (`opt.stream`) and function calling (`opt.call`) are **mutually exclusive**.
-
----
-
-## 📎 Related
-
-- [[Voicechat API](https://github.com/camilaprav/kittygpt/wiki/Voicechat-API)](https://github.com/camilaprav/kittygpt/wiki/Voicechat-API)
-- [[Local Server Setup](https://github.com/camilaprav/kittygpt/wiki/Server-Guide)](https://github.com/camilaprav/kittygpt/wiki/Server-Guide)
-- [[Function Calling](https://github.com/camilaprav/kittygpt/wiki/Function-Calling)](https://github.com/camilaprav/kittygpt/wiki/Function-Calling)
 
 ---
 
