@@ -55,25 +55,55 @@ completion.defaultLogger = logs => {
 
 ## 🧼 `purrify(logs, rolemap)`
 
-This utility cleans and prepares your message log to make it compatible with GPT.
+Cleans and prepares a chat history for the completions API.
 
-### 🔍 What It Does
+Called automatically but also exported in case it's useful elsewhere.
 
-- Removes non-standard roles unless mapped
-- Remaps roles (e.g., `annotation` -> `user`)
-- Merges consecutive messages from the same role
-- Drops falsy messages
-- Normalizes content arrays into clean text
+### Why?
 
-### 🧪 Purrify Example
+Because GPT **only accepts strict message formats**. Raw logs often include extra roles, metadata, or structure that will choke the API call. `purrify()` solves that.
+
+### 🔍 What it does
+
+1. **🚫 Removes messages with roles not supported by GPT**
+
+   GPT only supports `"system"`, `"user"`, and `"assistant"`. Messages with other roles are dropped unless a rolemap entry is provided.
+
+2. **📃 Supports `rolemap` to explicitly remap unknown roles**
+
+   For example:
+
+   ```js
+   rolemap: {
+     warning: 'assistant',
+     annotation: 'user'
+   }
+   ```
+   This gives you fine-grained control over custom log roles without guessing or assuming.
+
+3. **💻 Merges consecutive messages from the same role**
+
+   Some models ignore all but the first or last same-role message. Merging prevents silent loss.
+
+4. **🧹 Strips all keys except `role` and `content`**
+
+   Keeps logs rich in-app, but sends only what GPT needs and accepts.
+
+5. **🪄 Normalizes content arrays**
+
+   Converts `["Line 1", false, "Line 2", null]` into `"Line 1\nLine 2"`
+
+### Example:
 
 ```js
 purrify([
-  { role: 'note', content: 'Not shown' },
-  { role: 'user', content: 'Hi there' },
-  { role: 'assistant', content: 'Hello!' },
-  { role: 'debug', content: 'log: a = 1' }
+  { role: 'annotation', content: 'User clicked here.' },
+  { role: 'user', content: 'What does this do?' },
+  false && { role: 'user', content: 'Never makes it into the logs, without breaking anything.' },
+  { role: 'assistant', content: 'It activates the laser.' },
+  { role: 'debug', content: 'firing laser()' }
 ], {
+  annotation: 'user',
   debug: 'assistant'
 });
 ```
@@ -82,38 +112,27 @@ Yields:
 
 ```js
 [
-  { role: 'user', content: 'Hi there' },
-  { role: 'assistant', content: 'Hello!\nlog: a = 1' }
+  { role: 'user', content: 'User clicked here.\n\nWhat does this do?' },
+  { role: 'assistant', content: 'It activates the laser.\nfiring laser()' },
 ]
 ```
+
+🧠 *Cleaned. Mapped. Merged. GPT-safe.*
 
 ---
 
 ## 💧 `bodystream(body, callback)`
 
-Used internally by `completion()` when `stream` is enabled.
+Handles streaming response bodies from the API.
 
-### 🔧 How It Works
+Used internally when `opt.stream` is provided but also exported in case it's useful elsewhere.
 
-- Reads the `ReadableStream` from the API
+- Uses `ReadableStream.getReader()`
+- Decodes chunks with `TextDecoder`
 - Parses Server-Sent Events line-by-line
-- Extracts `delta.content` tokens from the response
-- Calls `callback(token)` as each chunk arrives
-- Returns the final assembled string
-
-### 🧪 Bodystream Example
-
-```js
-await completion(logs, {
-  stream: token => process.stdout.write(token)
-});
-```
-
-Or use directly:
-
-```js
-let final = await bodystream(res.body, x => console.log('Chunk:', x));
-```
+- Calls `callback(content)` as each token arrives
+- Returns the full assembled message string
+- Automatically ignores partial JSON strings ChatGPT sometimes spits out for some reason.
 
 ---
 
