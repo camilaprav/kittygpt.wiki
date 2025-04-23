@@ -118,8 +118,6 @@ Returns a session object with:
 }
 ```
 
----
-
 ## 🔧 Default Configs
 
 You can override these defaults globally:
