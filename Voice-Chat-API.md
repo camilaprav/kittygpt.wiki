@@ -128,7 +128,7 @@ If you provide `respond: false`, the function will still be executed, but ChatGP
 
 After hearing the warning, try asking whether you should tank the enemy of take cover. It will most likely recommend taking cover, mentioning your critical health condition.
 
-`sysupdate()` is a function used to insert instructions into ChatGPT's context memory. It does not produce a response from ChatGPT, but if the user asks a question about, it will respond accordingly.
+`sysupdate()` is a function used to insert instructions into ChatGPT's context memory. It does not produce a response from ChatGPT, but if the user asks a question about it, it will respond accordingly.
 
 To programatically prompt ChatGPT instead of expecting the user to say the right things at the right time, you can use the `prompt()` function, which synthesizes the provided message string and silently injects it into the microphone stream without playing it back to the user, so ChatGPT hears it but the user doesn't. Perfect for usages like the one in the demo.
 
