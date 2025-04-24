@@ -134,7 +134,7 @@ To programatically prompt ChatGPT instead of expecting the user to say the right
 
 This demo (as well as the function `prompt()`) requires a server serving `meSpeak.js` and for it to be fully loaded on the page before calling `prompt()`. Since `meSpeak.js` is not CDN-friendly, I've bundled it in `kittygpt-serve`, so if you run that demo HTML from a directory running `npx @camilaprav/kittygpt-serve`, it should work.
 
-If you're rolling your own server, you'll need to host `meSpeak.js` files yourself. You can download it from the official website: https://www.masswerk.at/mespeak/ 
+If you're rolling your own server, you'll need to host `meSpeak.js` files yourself. You can download them from the official website: https://www.masswerk.at/mespeak/ 
 
 ---
 
