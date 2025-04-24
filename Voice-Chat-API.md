@@ -93,7 +93,9 @@ You can also use `npx @camilaprav/kitty-serve` on a separate terminal tab for th
 
 Try asking it to change background or text colors to whatever you like!
 
-Next to the `handler` parameter, which defines the function to be automatically called when ChatGPT sends a function call command to KittyGPT, you can also add a `respond: false` parameter. It defaults to `true`, which automatically prompts ChatGPT to create a response to the successful function call execution. For example ChatGPT will say "OK, I changed the background color to blue. How does that look?" If you provide `respond: false`, the function will still be executed, but ChatGPT will remain completely silent about it, which can be what you want or crucial if your function call triggers a `prompt()` function call to ask something to ChatGPT. That would interrupt its response midway, causing an unnatural conversation flow that sounds like a glitch.
+Next to the `handler` parameter, which defines the function to be automatically called when ChatGPT sends a function call command to KittyGPT, you can also add a `respond: false` parameter. It defaults to `true`, which automatically prompts ChatGPT to create a response to the successful function call execution. For example ChatGPT will say "OK, I changed the background color to blue. How does that look?"
+
+If you provide `respond: false`, the function will still be executed, but ChatGPT will remain completely silent about it, which can be what you want or crucial if your function call triggers a `prompt()` function call to ask something to ChatGPT. That would interrupt its response midway, causing an unnatural conversation flow that sounds like a glitch.
 
 ---
 
@@ -116,6 +118,7 @@ Returns a session object with:
 {
   sysupdate({ main, voice, ... }), // Update session instructions or tools
   setfns(fns),                     // Replace function handlers
+  prompt(msg),                     // Sends a synthesized prompt to ChatGPT over the audio channel, silently simulating user speech
   stop()                           // Cleanly stop session
 }
 ```
