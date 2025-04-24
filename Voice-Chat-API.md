@@ -97,6 +97,45 @@ Next to the `handler` parameter, which defines the function to be automatically 
 
 If you provide `respond: false`, the function will still be executed, but ChatGPT will remain completely silent about it, which can be what you want or crucial if your function call triggers a `prompt()` function call to ask something to ChatGPT. That would interrupt its response midway, causing an unnatural conversation flow that sounds like a glitch.
 
+## 🔹 `sysupdate()` and `prompt()`
+
+```html
+<body>
+  <button id="start" style="color: inherit">Start Voice Chat</button>
+  <script src="mespeak/mespeak.js"></script>
+  <script>
+    meSpeak.loadVoice("voices/en/en-us.json", (success, err) => {
+      if (!success) throw new Error(err);
+    });
+  </script>
+  <script type="module">
+    import voicechat from 'https://esm.sh/@camilaprav/kittygpt/voicechat.js';
+
+    document.querySelector('#start').onclick = async ev => {
+      ev.target.disabled = true;
+      let session = await voicechat();
+
+      session.sysupdate({
+        main: `You're ChatGPT, a helpful voice assistant embedded in an action video-game.`,
+        playerHealth: '10/100', // simulate critical conditions
+      });
+
+      session.prompt(`Warn the player about an enemy fast approaching.`);
+    };
+  </script>
+</body>
+```
+
+After hearing the warning, try asking whether you should tank the enemy of take cover. It will most likely recommend taking cover, mentioning your critical health condition.
+
+`sysupdate()` is a function used to insert instructions into ChatGPT's context memory. It does not produce a response from ChatGPT, but if the user asks a question about, it will respond accordingly.
+
+To programatically prompt ChatGPT instead of expecting the user to say the right things at the right time, you can use the `prompt()` function, which synthesizes the provided message string and silently injects it into the microphone stream without playing it back to the user, so ChatGPT hears it but the user doesn't. Perfect for usages like the one in the demo.
+
+This demo (as well as the function `prompt()`) requires a server serving `meSpeak.js` and for it to be fully loaded on the page before calling `prompt()`. Since `meSpeak.js` is not CDN-friendly, I've bundled it in `kittygpt-serve`, so if you run that demo HTML from a directory running `npx @camilaprav/kittygpt-serve`, it should work.
+
+If you're rolling your own server, you'll need to host `meSpeak.js` files yourself. You can download it from the official website: https://www.masswerk.at/mespeak/ 
+
 ---
 
 ## 🧩 Options Reference
