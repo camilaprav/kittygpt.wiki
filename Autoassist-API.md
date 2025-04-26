@@ -122,7 +122,7 @@ You can also call `session.sysupdate({ ... })` to manage custom instructions any
 
 ---
 
-## 🧩 Options
+## 🧩 Options Reference
 
 You can pass options directly to `autoassist(opt)` which are forwarded to `voicechat()`:
 
