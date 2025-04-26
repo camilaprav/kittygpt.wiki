@@ -4,7 +4,8 @@ Let ChatGPT *see* the page, *click* elements, *fill* inputs, and *navigate* like
 
 > ✨ Think of it as a smart layer that makes your SPA apps instantly voice-accessible.
 >
-> ⚠️ Requires a server (such as [`[kittygpt-serve](https://www.npmjs.com/package/@camilaprav/kittygpt-serve)`](https://www.npmjs.com/package/@camilaprav/kittygpt-serve)) for real-time voice token retrieval.
+> ⚠️ Requires a server to retrieve the real-time token, an unfortunate OpenAI API limitation.
+> See [Deploying a Local Server](https://github.com/camilaprav/kittygpt/wiki/Local-Proxy-&-Hosting-Guide) to get started quickly.
 
 ---
 
