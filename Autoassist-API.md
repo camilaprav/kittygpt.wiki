@@ -9,17 +9,67 @@ Let ChatGPT *see* the page, *click* elements, *fill* inputs, and *navigate* like
 
 ---
 
-## 🔹 Basic Usage
+## 🔹 Basic Demo
 
 ```html
 <body>
-  <button id="start">Start Voice Assistant</button>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 2rem;
+      line-height: 1.5;
+    }
+    button, input, select {
+      margin: 0.5rem 0;
+      display: block;
+    }
+  </style>
+
   <script type="module">
     import autoassist from 'https://esm.sh/@camilaprav/kittygpt/autoassist.js';
 
-    document.querySelector('#start').onclick = async () => {
-      await autoassist();
-    };
+    document.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('start').addEventListener('click', async ev => {
+        ev.target.disabled = true;
+        let session = await autoassist();
+        console.log('Voice session started.');
+      });
+    });
+  </script>
+
+  <h1>🐾 KittyGPT Autoassist Demo</h1>
+
+  <p>Talk to ChatGPT! Try commands like:</p>
+  <ul>
+    <li>"Click the Submit button."</li>
+    <li>"Select Banana from the fruit menu."</li>
+    <li>"Type Hello World into the text box."</li>
+    <li>"Go back" or "Go forward" (browser navigation).</li>
+  </ul>
+
+  <button id="start">🎙️ Start Voice Chat</button>
+
+  <h2>Interactive Elements</h2>
+
+  <input type="text" id="textbox" placeholder="Type here...">
+  <select id="fruit">
+    <option value="">--Select a fruit--</option>
+    <option value="apple">Apple</option>
+    <option value="banana">Banana</option>
+    <option value="cherry">Cherry</option>
+  </select>
+  <button id="submit">Submit</button>
+
+  <h2>Status</h2>
+  <p id="status">No actions yet.</p>
+
+  <script>
+    document.getElementById('submit').addEventListener('click', () => {
+      const text = document.getElementById('textbox').value;
+      const fruit = document.getElementById('fruit').value;
+      const status = `Submitted text: "${text}", selected fruit: "${fruit || 'none'}".`;
+      document.getElementById('status').textContent = status;
+    });
   </script>
 </body>
 ```
