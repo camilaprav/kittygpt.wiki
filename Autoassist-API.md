@@ -52,7 +52,7 @@ Then, when the user speaks naturally, ChatGPT will:
 
 ---
 
-## 🔹 Extending with Custom Functions
+## 🔹 Custom Functions
 
 Want your app to expose *more* capabilities? `autoassist()` returns the underlying voicechat session, so you can call `session.sysupdate()` to add custom tools!
 
