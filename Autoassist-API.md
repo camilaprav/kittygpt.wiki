@@ -85,7 +85,7 @@ ChatGPT will be able to:
 
 ---
 
-## 🔹 How It Works
+## 🧐 How It Works
 
 When you call `autoassist()`, KittyGPT will:
 
@@ -102,7 +102,7 @@ Then, when the user speaks naturally, ChatGPT will:
 
 ---
 
-## 🔹 Custom Functions
+## 🔧 Custom Functions
 
 Want your app to expose *more* capabilities? `autoassist()` returns the underlying voicechat session, so you can call `session.sysupdate()` to add custom tools!
 
@@ -122,7 +122,7 @@ You can also call `session.sysupdate({ ... })` to manage custom instructions any
 
 ---
 
-## 🔹 Options
+## 🧩 Options
 
 You can pass options directly to `autoassist(opt)` which are forwarded to `voicechat()`:
 
