@@ -100,7 +100,7 @@ npx @camilaprav/kittygpt-serve
 
 or roll your own using KittyGPT's provided Express middlewares.
 
-See [Local Proxy & Hosting Guide](https://github.com/camilaprav/kittygpt/wiki/Local-Proxy-&-Hosting-Guide](https://github.com/camilaprav/kittygpt/wiki/Local-Proxy-&-Hosting-Guide) for details.
+See [Deploying a Local Server](https://github.com/camilaprav/kittygpt/wiki/Local-Proxy-&-Hosting-Guide) for details.
 
 ---
 
