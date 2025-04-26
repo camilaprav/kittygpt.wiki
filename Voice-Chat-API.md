@@ -60,35 +60,34 @@ You can also use `npx @camilaprav/kitty-serve` on a separate terminal tab for th
     document.querySelector('#start').onclick = async ev => {
       ev.target.disabled = true;
 
-      let session = await voicechat({
-        fns: {
-          setBgColor: {
-            parameters: {
-              type: 'object',
-              properties: {
-                color: { type: 'string', description: 'CSS hex color' },
-              },
-              required: ['color'],
-            },
-            handler: ({ color }) => document.body.style.backgroundColor = color,
-          },
-          setTextColor: {
-            parameters: {
-              type: 'object',
-              properties: {
-                color: { type: 'string', description: 'CSS hex color' },
-              },
-              required: ['color'],
-            },
-            handler: ({ color }) => document.body.style.color = color,
-          },
-        }
-      });
+      let session = await voicechat();
 
-      session.sysupdate({ main: `You're ChatGPT, a helpful voice assistant.` });
+      session.sysupdate({ main: `You're ChatGPT, a helpful voice assistant.` }, {
+        setBgColor: {
+          parameters: {
+            type: 'object',
+            properties: {
+              color: { type: 'string', description: 'CSS hex color' },
+            },
+            required: ['color'],
+          },
+          handler: ({ color }) => document.body.style.backgroundColor = color,
+        },
+        setTextColor: {
+          parameters: {
+            type: 'object',
+            properties: {
+              color: { type: 'string', description: 'CSS hex color' },
+            },
+            required: ['color'],
+          },
+          handler: ({ color }) => document.body.style.color = color,
+        },
+      });
     };
   </script>
 </body>
+
 ```
 
 Try asking it to change background or text colors to whatever you like!
@@ -128,7 +127,7 @@ If you provide `respond: false`, the function will still be executed, but ChatGP
 
 After hearing the warning, try asking whether you should tank the enemy of take cover. It will most likely recommend taking cover, mentioning your critical health condition.
 
-`sysupdate()` is a function used to insert instructions into ChatGPT's context memory. It does not produce a response from ChatGPT, but if the user asks a question about it, it will respond accordingly.
+`sysupdate()` is a function used to insert instructions into ChatGPT's context memory and/or live update its available functions. It does not produce a response from ChatGPT, but if the user asks a question about it, it will respond accordingly.
 
 To programatically prompt ChatGPT instead of expecting the user to say the right things at the right time, you can use the `prompt()` function, which synthesizes the provided message string and silently injects it into the microphone stream without playing it back to the user, so ChatGPT hears it but the user doesn't. Perfect for usages like the one in the demo.
 
@@ -145,7 +144,6 @@ voicechat({
   endpoint,     // 🌐 Token endpoint (default: "/voicechat")
   model,        // 🧠 Model name (default: "gpt-4o-realtime-preview")
   voice,        // 🎤 Voice name (default: "alloy")
-  fns,          // 🧰 Function map: name -> { parameters, handler }
   transcript,   // 📝 Callback for streaming transcript (chunk => ...)
   debug         // 🐞 Internal logs
 })
@@ -155,10 +153,9 @@ Returns a session object with:
 
 ```ts
 {
-  sysupdate({ main, voice, ... }), // Update session instructions or tools
-  setfns(fns),                     // Replace function handlers
-  prompt(msg),                     // Sends a synthesized prompt to ChatGPT over the audio channel, silently simulating user speech
-  stop()                           // Cleanly stop session
+  sysupdate({ ... }, fns), // Update session instructions or tools
+  prompt(msg),             // Sends a synthesized prompt to ChatGPT over the audio channel, silently simulating user speech
+  stop()                   // Cleanly stop session
 }
 ```
 
