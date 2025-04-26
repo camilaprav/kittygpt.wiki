@@ -74,7 +74,7 @@ Let ChatGPT *see* the page, *click* elements, *fill* inputs, and *navigate* like
 </body>
 ```
 
-With just that, your app becomes navigable by voice!
+With just that `autoassist()` call at the top, your entire app becomes navigable by voice!
 
 ChatGPT will be able to:
 
