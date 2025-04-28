@@ -137,7 +137,7 @@ autoassist({
 })
 ```
 
-_Note: Beware of a peculiarity of OpenAI's API makes it so that `silent: true` also makes it only execute one action at a time. It doesn't allow multiple requests in a single stream of speech._
+_Note: Beware of a peculiarity of OpenAI's API that makes it so that `silent: true` also makes it only execute one action at a time. It doesn't allow multiple requests in a single stream of speech._
 
 ---
 
