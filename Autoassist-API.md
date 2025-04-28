@@ -131,10 +131,13 @@ autoassist({
   endpoint,   // 🌍 Voicechat endpoint (default: /voicechat)
   model,      // 🧠 Model (default: gpt-4o-realtime-preview)
   voice,      // 🎤 Voice (default: alloy)
+  silent,     // 🤫 Disables verbal function call confirmations
   transcript, // 📈 Partial transcript callback (delta => ...)
   debug       // 🔎 Enable debug logging
 })
 ```
+
+_Note: Beware of a peculiarity of OpenAI's API makes it so that `silent: true` also makes it only execute one action at a time. It doesn't allow multiple requests in a single stream of speech._
 
 ---
 
