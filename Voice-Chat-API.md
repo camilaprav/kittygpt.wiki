@@ -98,7 +98,7 @@ If you provide `respond: false`, the function will still be executed, but ChatGP
 
 You may also return `respond: true/false` from the function itself to override it.
 
-## 🔹 `sysupdate()` and `prompt()`
+## 🔹 `sysupdate()` + `prompt()`
 
 ```html
 <body>
