@@ -139,10 +139,10 @@ If you're rolling your own server, you'll need to host `meSpeak.js` files yourse
 
 ---
 
-## 🧩 Options Reference
+## 🧩 API Reference
 
-```ts
-voicechat({
+```js
+let session = await voicechat({
   endpoint,     // 🌐 Token endpoint (default: "/voicechat")
   model,        // 🧠 Model name (default: "gpt-4o-realtime-preview")
   voice,        // 🎤 Voice name (default: "alloy")
@@ -155,11 +155,46 @@ Returns a session object with:
 
 ```ts
 {
-  sysupdate({ ... }, fns), // Update session instructions or tools
-  prompt(msg),             // Sends a synthesized prompt to ChatGPT over the audio channel, silently simulating user speech
-  stop()                   // Cleanly stop session
+  sysupdate(instructions, fns), // Update session instructions or tools
+  prompt(msg, polite = false),  // Sends a synthesized prompt to ChatGPT over the audio channel, silently simulating user speech
+  stop()                        // Cleanly stop session
 }
 ```
+
+### 🔹 `sysupdate()`
+
+The `instructions` argument to `sysupdate()` is a simple key-value JavaScript object where the keys are instruction identifiers and the values are the ChatGPT instructions themselves. This allows future calls to `sysupdate()` to easily add new instructions, update or remove old ones by setting the value to `null`.
+
+The `fns` argument to `sysupdate()` is a key-value JavaScript object where the keys are function names as ChatGPT will see them, and the value is an object of the form:
+
+```js
+{
+  description,       // Optional: A description that helps ChatGPT know what it does and when to call it
+  parameters: {      // Optional: If the function takes parameters, you need to specify them here
+    type: 'object',  // Fixed: The ChatGPT API always expect this one
+    properties,      // A standard properties descriptor object, just like the ones from the Completions API
+    required,        // Optional: An array specifying which properties are mandatory
+  },
+  handler,           // Your function call handler; will be called with an object containing the arguments ChatGPT provided
+  respond,           // Whether to verbally confirm the function execution or do it silently
+}
+```
+
+Your `handler` functions don't need to return anything, but if they do, the following object format is expected:
+
+```js
+{
+  success, // Optional: Whether the function executed successfully
+  error,   // Optional: Together with `success: false`, this allows ChatGPT to understand and maybe inform the user what went wrong
+  respond, // Optional: Whether to verbally confirm the function execution or do it silently; overrides `respond` from the function descriptor above
+}
+```
+
+If your `handler` throws, `respond` is ignored (considered `true`) and `{ success: false, error: err.message }` are sent to ChatGPT, so it can inform the user about the error, ask about retrying or retrying automatically with different arguments if it thinks that's gonna help.
+
+### 🔹 `prompt()`
+
+Passing `true` to the `polite` flag (second argument of `prompt()` function) enables polite mode, which monitors microphone noise levels and aborts synthesis in case enough noise is detected, meaning most likely the user started talking while synthesis was in progress. Without this flag, the synthesized message usually takes precedence over whatever the user happens to say during it, which is a good default but can easily be overridden.
 
 ## 🔧 Default Configs
 
