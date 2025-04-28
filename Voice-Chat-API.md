@@ -96,6 +96,8 @@ Next to the `handler` parameter, which defines the function to be automatically 
 
 If you provide `respond: false`, the function will still be executed, but ChatGPT will remain completely silent about it, which can be what you want or crucial if your function call triggers a `prompt()` function call to ask something to ChatGPT. That would interrupt its response midway, causing an unnatural conversation flow that sounds like a glitch.
 
+You may also return `respond: true/false` from the function itself to override it.
+
 ## 🔹 `sysupdate()` and `prompt()`
 
 ```html
