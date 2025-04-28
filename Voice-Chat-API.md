@@ -155,9 +155,9 @@ Returns a session object with:
 
 ```ts
 {
-  sysupdate(instructions, fns), // Update session instructions or tools
-  prompt(msg, polite = false),  // Sends a synthesized prompt to ChatGPT over the audio channel, silently simulating user speech
-  stop()                        // Cleanly stop session
+  sysupdate(instructions, fns), // 🔧 Update session instructions or tools
+  prompt(msg, polite = false),  // 🎤 Sends a synthesized prompt to ChatGPT over the audio channel, silently simulating user speech
+  stop()                        // ❌ Cleanly stop session
 }
 ```
 
