@@ -163,7 +163,7 @@ Returns a session object with:
 
 ### 🔹 `sysupdate()`
 
-The `instructions` argument to `sysupdate()` is a simple key-value JavaScript object where the keys are instruction identifiers and the values are the ChatGPT instructions themselves. This allows future calls to `sysupdate()` to easily add new instructions, update or remove old ones by setting the value to `null`.
+The `instructions` argument to `sysupdate()` is a simple key-value JavaScript object where the keys are instruction identifiers and the values are the ChatGPT instructions themselves. This allows future calls to `sysupdate()` to easily add new instructions, update or remove old ones by setting the value to updated strings or `null`.
 
 The `fns` argument to `sysupdate()` is a key-value JavaScript object where the keys are function names as ChatGPT will see them, and the value is an object of the form:
 
