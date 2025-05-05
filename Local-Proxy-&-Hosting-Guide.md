@@ -80,8 +80,6 @@ app.use('/voicechat', voicechatMiddleware());
 app.listen(3000, () => console.log('Proxy listening on http://localhost:3000'));
 ```
 
----
-
 ## 🧠 Troubleshooting
 
 * **Missing API key?** Ensure `.env` has `OPENAI_API_KEY`
