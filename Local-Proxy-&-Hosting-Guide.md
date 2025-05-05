@@ -46,7 +46,7 @@ Your demos will work right away with voice, completion, and function calling —
 
 ---
 
-## 🧩 Rolling Your Own Server (Express Middleware)
+## 🧩 Rolling Your Own Server (Express Middlewares)
 
 If you want to integrate KittyGPT into your own custom server setup, use the included Express middlewares.
 
