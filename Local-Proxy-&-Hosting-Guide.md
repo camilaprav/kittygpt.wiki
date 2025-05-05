@@ -28,6 +28,22 @@ Based on legendary `npx serve`, this will:
 
 Almost no configuration needed — it just works out of the box!
 
+## 🛠️ Hosting Frontend Demos
+
+Put your HTML files (e.g. voicechat or autoassist demos) in a directory and run:
+
+```bash
+npx @camilaprav/kittygpt-serve
+```
+
+Then open your browser at:
+
+```
+http://localhost:3000
+```
+
+Your demos will work right away with voice, completion, and function calling — no extra setup required.
+
 ---
 
 ## 🧩 Rolling Your Own Server (Express Middleware)
@@ -66,32 +82,12 @@ app.listen(3000, () => console.log('Proxy listening on http://localhost:3000'));
 
 ---
 
-## 🛠️ Hosting Frontend Demos
-
-Put your HTML files (e.g. voicechat or autoassist demos) in a directory and run:
-
-```bash
-npx @camilaprav/kittygpt-serve
-```
-
-Then open your browser at:
-
-```
-http://localhost:3000
-```
-
-Your demos will work right away with voice, completion, and function calling — no extra setup required.
-
----
-
 ## 🧠 Troubleshooting
 
 * **Missing API key?** Ensure `.env` has `OPENAI_API_KEY`
 * **Port conflict?** Use `PORT=4000 npx @camilaprav/kittygpt-serve`
 * **Voice not working?** Check browser mic permissions
 * **`session.prompt()` not working?**: Ensure `meSpeak.js` and related files are served and included correctly in your HTML before calling `session.prompt()`
-
----
 
 ## 📦 Deploying Remotely
 
