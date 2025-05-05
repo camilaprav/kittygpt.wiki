@@ -50,10 +50,10 @@ Your demos will work right away with voice, completion, and function calling —
 
 If you want to integrate KittyGPT into your own custom server setup, use the included Express middlewares.
 
-First, install the package:
+First, install the packages:
 
 ```bash
-npm install @camilaprav/kittygpt
+npm install @camilaprav/kittygpt dotenv express
 ```
 
 Then set up your server like so:
