@@ -86,7 +86,7 @@ app.listen(3000, () => console.log('Proxy listening on http://localhost:3000'));
 
 * **Missing API key?** Ensure `.env` has `OPENAI_API_KEY`
 * **Port conflict?** Use `PORT=4000 npx @camilaprav/kittygpt-serve`
-* **Voice not working?** Check browser mic permissions
+* **Voice not working?** Check browser mic permissions and your OpenAI credits
 * **`session.prompt()` not working?**: Ensure `meSpeak.js` and related files are served and included correctly in your HTML before calling `session.prompt()`
 
 ## 📦 Deploying Remotely
