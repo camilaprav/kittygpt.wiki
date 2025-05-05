@@ -20,7 +20,7 @@ With that in place, KittyGPT comes with a built-in local server tool. Just run:
 npx @camilaprav/kittygpt-serve
 ```
 
-This will:
+Based on legendary `npx serve`, this will:
 
 * Serve your current directory as static files (like `index.html`)
 * Proxy requests to `/completion` and `/voicechat`
